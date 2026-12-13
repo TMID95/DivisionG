@@ -564,6 +564,52 @@
       body { font-size: 16px; }
     }
   </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <style id="club-map-style">
+    .map-block { margin-bottom: 4rem; }
+    .map-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+    .map-title { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-bottom: 0.35rem; }
+    .map-sub { color: var(--tm-muted); margin: 0; }
+    .map-legend { display: flex; flex-wrap: wrap; gap: 8px; }
+    .legend-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--font-head); font-weight: 700; font-size: 13px;
+      padding: 7px 14px; border-radius: 999px; cursor: pointer;
+      background: #fff; color: var(--tm-blue); border: 1px solid var(--tm-border);
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+    .legend-chip:hover { border-color: var(--tm-blue); }
+    .legend-chip.active { background: var(--tm-blue); color: #fff; border-color: var(--tm-blue); }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 2px #fff; }
+    .dot.g1 { background: #772432; } .dot.g2 { background: #004165; }
+    .dot.g3 { background: #C9A400; } .dot.g4 { background: #2E8B57; }
+    .club-map {
+      height: 520px; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--tm-border);
+      box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 2px 8px rgba(0,65,101,0.04);
+      background: #eef2f5; z-index: 0;
+    }
+    .map-online { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 1rem; color: var(--tm-muted); font-size: 15px; }
+    .online-badge {
+      font-family: var(--font-head); font-weight: 700; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+      background: var(--tm-yellow); color: var(--tm-blue); padding: 4px 10px; border-radius: 999px;
+    }
+    .club-pin {
+      width: 26px; height: 26px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+      border: 3px solid #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+    }
+    .club-pin span { display:block; width: 8px; height: 8px; background: #fff; border-radius: 50%; margin: 6px auto 0; }
+    .leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 10px 30px rgba(0,65,101,0.18); }
+    .leaflet-popup-content { margin: 14px 16px; font-family: var(--font-body); line-height: 1.45; }
+    .pop-area { font-family: var(--font-head); font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tm-maroon); }
+    .pop-name { font-family: var(--font-head); font-weight: 800; font-size: 15px; color: var(--tm-blue); margin: 2px 0 6px; }
+    .pop-venue { font-weight: 600; color: var(--tm-text); font-size: 14px; }
+    .pop-addr { color: var(--tm-muted); font-size: 13.5px; }
+    .pop-note { font-size: 12.5px; color: var(--tm-maroon); margin-top: 4px; }
+    .pop-links { display: flex; gap: 12px; margin-top: 10px; }
+    .pop-links a { font-family: var(--font-head); font-weight: 700; font-size: 12.5px; color: var(--tm-maroon); text-decoration: none; border-bottom: 1.5px solid var(--tm-yellow); }
+    @media (max-width: 600px) { .club-map { height: 420px; } }
+  </style>
 </head>
 <body>
 
@@ -606,6 +652,28 @@
   <section>
     <div class="container">
 
+      <!-- CLUB MAP -->
+      <div class="map-block" id="map-block">
+        <div class="map-head">
+          <div>
+            <h2 class="map-title" data-en="Clubs on the map" data-de="Clubs auf der Karte">Clubs on the map</h2>
+            <p class="map-sub" data-en="Tap a pin for the address, directions and the club&#39;s website." data-de="Tippe auf eine Markierung für Adresse, Wegbeschreibung und Website des Clubs.">Tap a pin for the address, directions and the club&#39;s website.</p>
+          </div>
+          <div class="map-legend" id="map-legend" role="group" aria-label="Filter by area">
+            <button type="button" class="legend-chip active" data-area="all" data-en="All areas" data-de="Alle Areas">All areas</button>
+            <button type="button" class="legend-chip" data-area="G1"><span class="dot g1"></span>G1</button>
+            <button type="button" class="legend-chip" data-area="G2"><span class="dot g2"></span>G2</button>
+            <button type="button" class="legend-chip" data-area="G3"><span class="dot g3"></span>G3</button>
+            <button type="button" class="legend-chip" data-area="G4"><span class="dot g4"></span>G4</button>
+          </div>
+        </div>
+        <div id="club-map" class="club-map" aria-label="Map of Division G clubs"></div>
+        <p class="map-online">
+          <span class="online-badge" data-en="Online" data-de="Online">Online</span>
+          <span data-en="&lt;strong&gt;Copenhagen International Online&lt;/strong&gt; (Area G1) meets online every other Thursday — join from anywhere." data-de="&lt;strong&gt;Copenhagen International Online&lt;/strong&gt; (Area G1) trifft sich jeden zweiten Donnerstag online — von überall aus."><strong>Copenhagen International Online</strong> (Area G1) meets online every other Thursday — join from anywhere.</span>
+        </p>
+      </div>
+
       <div class="area-block">
         <div class="area-title">Area G1 | Greater Copenhagen</div>
         <div class="clubs-grid">
@@ -625,8 +693,8 @@
             <span class="club-name">Speak to Lead Toastmasters</span>
             <span class="club-lang" data-en="English" data-de="Englisch">English</span>
           </a>
-          <a href="https://cphnorth.tmclub.eu" class="club-card" target="_blank" rel="noopener">
-            <span class="club-name">Toastmasters CPH North</span>
+          <a href="https://www.toastmasters.org/Find-a-Club/02390648-copenhagen-international-online-toastmasters" class="club-card" target="_blank" rel="noopener">
+            <span class="club-name">Copenhagen International Online</span>
             <span class="club-lang" data-en="English · online" data-de="Englisch · online">English · online</span>
           </a>
         </div>
@@ -650,10 +718,6 @@
           <a href="https://odenseinternational.tmclub.eu" class="club-card" target="_blank" rel="noopener">
             <span class="club-name">Odense International</span>
             <span class="club-lang" data-en="English" data-de="Englisch">English</span>
-          </a>
-          <a href="https://www.toastmasters.org/Find-a-Club/05244489-topsoe-toastmasters" class="club-card" target="_blank" rel="noopener">
-            <span class="club-name">Topsoe Toastmasters</span>
-            <span class="club-lang" data-en="English · corporate" data-de="Englisch · Unternehmensclub">English · corporate</span>
           </a>
         </div>
       </div>
@@ -695,6 +759,14 @@
           <a href="https://www.toastmasters.org/Find-a-Club/28676747-equinor-toastmasters-stavanger" class="club-card" target="_blank" rel="noopener">
             <span class="club-name">Equinor Toastmasters Stavanger</span>
             <span class="club-lang" data-en="English · corporate" data-de="Englisch · Unternehmensclub">English · corporate</span>
+          </a>
+          <a href="https://www.toastmasters.org/Find-a-Club/28677351-equinor-toastmasters-oslo" class="club-card" target="_blank" rel="noopener">
+            <span class="club-name">Equinor Toastmasters Oslo</span>
+            <span class="club-lang" data-en="English · corporate" data-de="Englisch · Unternehmensclub">English · corporate</span>
+          </a>
+          <a href="https://www.toastmasters.org/Find-a-Club/28677546-fornebu-public-speakers" class="club-card" target="_blank" rel="noopener">
+            <span class="club-name">Fornebu Public Speakers</span>
+            <span class="club-lang" data-en="English" data-de="Englisch">English</span>
           </a>
           <a href="https://www.toastmasters.org/Find-a-Club/00007928-oslo-toastmasters-club" class="club-card" target="_blank" rel="noopener">
             <span class="club-name">Oslo Toastmasters Club</span>
@@ -758,5 +830,93 @@
     setLang(currentLang);
   </script>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script>
+    /* ══════════════════════════════════════════════════
+       CLUB MAP — edit club locations here.
+       lat/lng: pin position · venue/address: shown in the popup
+       ══════════════════════════════════════════════════ */
+    var CLUBS = [
+      { area: 'G1', name: 'Amager Toastmasters', venue: 'Ny Islands Brygge Skole', address: 'Artillerivej 130, 2300 Copenhagen S', lat: 55.6597, lng: 12.5848, url: 'https://amager.tmclub.eu' },
+      { area: 'G1', name: 'Copenhagen Toastmasters Club', venue: 'Gentoftegade Bibliotek (basement theatre)', address: 'Gentoftegade 45, 2820 Gentofte', lat: 55.7488, lng: 12.5487, url: 'https://cph.tmclub.eu', note: { en: 'Temporary location', de: 'Vorübergehender Ort' } },
+      { area: 'G1', name: 'Frederiksberg Toastmasters', venue: 'Europaskolen', address: 'Ny Carlsberg Vej 99, 1799 Copenhagen V', lat: 55.6655, lng: 12.5335, url: 'https://frederiksberg.tmclub.eu' },
+      { area: 'G1', name: 'Speak to Lead Toastmasters', venue: 'Kulturstationen Vanløse', address: 'Jernbane Allé 38, 2720 Vanløse', lat: 55.6873, lng: 12.4912, url: 'https://sites.google.com/view/speaktoleadtoastmasters' },
+      { area: 'G2', name: 'Aalborg Toastmasters Club', venue: 'Aalborg Main Library', address: 'Rendsburggade 2, 9000 Aalborg', lat: 57.0475, lng: 9.9226, url: 'https://aalborgtoastmasters.org' },
+      { area: 'G2', name: 'Aarhus Toastmasters', venue: 'Folkestedet', address: 'Carl Blochs Gade 28, 8000 Aarhus C', lat: 56.1592, lng: 10.2011, url: 'https://aarhustoastmasters.tmclub.eu' },
+      { area: 'G2', name: 'Esbjerg Toastmasters Club', venue: 'Esbjerg Main Library', address: 'Nørregade 19, 6700 Esbjerg', lat: 55.4706, lng: 8.4528, url: 'https://esbjerg.tmclub.eu' },
+      { area: 'G2', name: 'Odense International', venue: 'Studenterhuset', address: 'Amfipladsen 6, 5000 Odense', lat: 55.4001, lng: 10.3866, url: 'https://odenseinternational.tmclub.eu' },
+      { area: 'G3', name: 'CPH City Toastmasters', venue: 'Vesterbro Bibliotek', address: 'Lyrskovgade 4, 1758 Copenhagen V', lat: 55.6683, lng: 12.5455, url: 'https://cphcity.tmclub.eu' },
+      { area: 'G3', name: 'Eslövs Talarklubb', venue: 'ABF', address: 'Kanalgatan 30 A, 241 30 Eslöv', lat: 55.8386, lng: 13.3033, url: 'https://www.toastmasters.org/Find-a-Club/06911408-eslovs-talarklubb' },
+      { area: 'G3', name: 'Linköping Toastmasters Club', venue: 'Sensus', address: 'Apotekaregatan 14, 582 23 Linköping', lat: 58.4113, lng: 15.6198, url: 'https://www.toastmasters.org/Find-a-Club/00758296-linkoping-toastmasters-club' },
+      { area: 'G3', name: 'Lund Toastmasters', venue: 'Ideon Agora, Alfa 3', address: 'Scheelevägen 15, 223 70 Lund', lat: 55.7156, lng: 13.2125, url: 'https://lund.tmclub.eu' },
+      { area: 'G3', name: 'Malmö Toastmasters', venue: 'Studieförbundet Vuxenskolan', address: 'Grynbodgatan 20, 211 33 Malmö', lat: 55.6046, lng: 13.0035, url: 'https://malmo.tmclub.eu' },
+      { area: 'G4', name: 'Equinor Toastmasters Oslo', venue: 'Equinor Fornebu', address: 'Martin Linges vei 33, 1364 Fornebu', lat: 59.8975, lng: 10.6265, url: 'https://www.toastmasters.org/Find-a-Club/28677351-equinor-toastmasters-oslo', note: { en: 'Corporate club', de: 'Unternehmensclub' } },
+      { area: 'G4', name: 'Equinor Toastmasters Stavanger', venue: 'Equinor Forus Øst', address: 'Forusbeen 50, 4035 Stavanger', lat: 58.8935, lng: 5.7295, url: 'https://www.toastmasters.org/Find-a-Club/28676747-equinor-toastmasters-stavanger', note: { en: 'Corporate club', de: 'Unternehmensclub' } },
+      { area: 'G4', name: 'Fornebu Public Speakers', venue: 'Bærum Bibliotek Fornebu', address: 'Forneburingen 5, 1360 Fornebu', lat: 59.8940, lng: 10.6205, url: 'https://www.toastmasters.org/Find-a-Club/28677546-fornebu-public-speakers' },
+      { area: 'G4', name: 'Oslo Toastmasters Club', venue: 'Deichman Bjørvika', address: 'Anne-Cath. Vestlys plass 1, 0150 Oslo', lat: 59.9079, lng: 10.7529, url: 'https://www.toastmasters.org/Find-a-Club/00007928-oslo-toastmasters-club' },
+      { area: 'G4', name: 'Rogaland Toastmasters', venue: 'Sandnes Bibliotek, Kulturhuset', address: 'Elvegata 27, 4306 Sandnes', lat: 58.8516, lng: 5.7369, url: 'https://www.toastmasters.org/Find-a-Club/28678153-rogaland-toastmasters-club' }
+    ];
+    var AREA_COLOURS = { G1: '#772432', G2: '#004165', G3: '#C9A400', G4: '#2E8B57' };
+    var AREA_NAMES = {
+      G1: { en: 'Area G1 · Greater Copenhagen', de: 'Area G1 · Großraum Kopenhagen' },
+      G2: { en: 'Area G2 · Jutland & Funen', de: 'Area G2 · Jütland & Fünen' },
+      G3: { en: 'Area G3 · Southern Sweden & CPH City', de: 'Area G3 · Südschweden & CPH City' },
+      G4: { en: 'Area G4 · Norway', de: 'Area G4 · Norwegen' }
+    };
+    var MAP_TEXT = { site: { en: 'Club website →', de: 'Club-Website →' }, dir: { en: 'Directions ↗', de: 'Route ↗' } };
+
+    (function () {
+      if (!window.L || !document.getElementById('club-map')) return;
+      var map = L.map('club-map', { scrollWheelZoom: false, zoomSnap: 0.25 });
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19, subdomains: 'abcd',
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      }).addTo(map);
+      map.on('click', function () { map.scrollWheelZoom.enable(); });
+      map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
+
+      function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+      function lang() { return (typeof currentLang !== 'undefined' && currentLang === 'de') ? 'de' : 'en'; }
+      function popupHtml(c) {
+        var l = lang();
+        var dir = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.venue + ', ' + c.address);
+        return '<div class="pop-area">' + esc(AREA_NAMES[c.area][l]) + '</div>' +
+          '<div class="pop-name">' + esc(c.name) + '</div>' +
+          '<div class="pop-venue">' + esc(c.venue) + '</div>' +
+          '<div class="pop-addr">' + esc(c.address) + '</div>' +
+          (c.note ? '<div class="pop-note">' + esc(c.note[l]) + '</div>' : '') +
+          '<div class="pop-links"><a href="' + c.url + '" target="_blank" rel="noopener">' + MAP_TEXT.site[l] + '</a>' +
+          '<a href="' + dir + '" target="_blank" rel="noopener">' + MAP_TEXT.dir[l] + '</a></div>';
+      }
+
+      var markers = CLUBS.map(function (c) {
+        var icon = L.divIcon({ className: '', html: '<div class="club-pin" style="background:' + AREA_COLOURS[c.area] + '"><span></span></div>', iconSize: [26, 26], iconAnchor: [13, 26], popupAnchor: [0, -26] });
+        var m = L.marker([c.lat, c.lng], { icon: icon, title: c.name, alt: c.name }).addTo(map);
+        m.bindPopup(function () { return popupHtml(c); });
+        m.club = c;
+        return m;
+      });
+
+      function fit(list) {
+        var b = L.latLngBounds(list.map(function (m) { return m.getLatLng(); }));
+        map.fitBounds(b, { padding: [40, 40], maxZoom: 12 });
+      }
+      fit(markers);
+
+      document.getElementById('map-legend').addEventListener('click', function (ev) {
+        var chip = ev.target.closest('.legend-chip'); if (!chip) return;
+        var area = chip.getAttribute('data-area');
+        this.querySelectorAll('.legend-chip').forEach(function (b) { b.classList.toggle('active', b === chip); });
+        var shown = [];
+        markers.forEach(function (m) {
+          var on = area === 'all' || m.club.area === area;
+          if (on) { m.addTo(map); shown.push(m); } else { map.removeLayer(m); }
+        });
+        map.closePopup();
+        if (shown.length) fit(shown);
+      });
+      window.__clubMap = map;
+    })();
+  </script>
 </body>
 </html>
