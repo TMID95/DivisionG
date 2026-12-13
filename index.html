@@ -1442,6 +1442,8 @@
        date: 'YYYY-MM-DD'
        name: stays the same in both languages (Toastmasters jargon)
        location / language: { en: '...', de: '...' }
+       start / end: optional times, e.g. '13:00'
+       endDate: optional 'YYYY-MM-DD' for events spanning several days
        registerUrl: optional — adds a Register button
        ══════════════════════════════════════════════════ */
     var EVENTS = [
@@ -1460,6 +1462,78 @@
         registerUrl: 'https://lnkd.in/eGuYamNb',
         // detailsId points at a <template> in the page — edit the copy there, not here
         detailsId: 'details-2026-10-04'
+      },
+      {
+        date: '2026-12-17',
+        name: 'Area G1 Council meeting',
+        location: { en: 'Online', de: 'Online' },
+        language: { en: 'English', de: 'Englisch' }
+      },
+      {
+        date: '2027-01-10',
+        name: 'VPM training',
+        location: { en: 'Online · Vice Presidents Membership', de: 'Online · Vice Presidents Membership' },
+        language: { en: 'English', de: 'Englisch' }
+      },
+      {
+        date: '2027-01-16', start: '13:00', end: '15:00',
+        name: 'Confessions of a Professional Speaker',
+        location: { en: 'Frederiksberg Toastmasters · Haraldsalen, Vesterbro Library', de: 'Frederiksberg Toastmasters · Haraldsalen, Vesterbro Bibliotek' },
+        language: { en: 'English', de: 'Englisch' }
+      },
+      {
+        date: '2027-01-17',
+        name: 'Area G2 Council meeting',
+        location: { en: 'Online', de: 'Online' },
+        language: { en: 'English', de: 'Englisch' }
+      },
+      {
+        date: '2027-01-24',
+        name: 'Area G3 Council meeting',
+        location: { en: 'Online', de: 'Online' },
+        language: { en: 'English', de: 'Englisch' }
+      },
+      {
+        date: '2027-01-31',
+        name: 'Area G4 Council meeting',
+        location: { en: 'Online', de: 'Online' },
+        language: { en: 'English', de: 'Englisch' }
+      },
+      {
+        date: '2027-02-27',
+        name: 'Area G2 Conference and COT',
+        location: { en: 'Venue to be announced', de: 'Ort wird noch bekanntgegeben' },
+        language: { en: 'English', de: 'Englisch' }
+      },
+      {
+        date: '2027-03-13',
+        name: 'Area G1 + G3 Conference',
+        location: { en: 'Vesterbro Library, Copenhagen', de: 'Vesterbro Bibliotek, Kopenhagen' },
+        language: { en: 'English', de: 'Englisch' }
+      },
+      {
+        date: '2027-03-13', start: '13:00', end: '17:00',
+        name: 'Area G4 Conference',
+        location: { en: 'Venue to be announced', de: 'Ort wird noch bekanntgegeben' },
+        language: { en: 'English', de: 'Englisch' }
+      },
+      {
+        date: '2027-03-31',
+        name: 'Open House and Presentation Mastery',
+        location: { en: 'Venue to be announced', de: 'Ort wird noch bekanntgegeben' },
+        language: { en: 'English', de: 'Englisch' }
+      },
+      {
+        date: '2027-04-10',
+        name: 'Division G Conference',
+        location: { en: 'Kay Fiskers Plads, opposite Field\'s, Copenhagen', de: 'Kay Fiskers Plads, gegenüber Field\'s, Kopenhagen' },
+        language: { en: 'English', de: 'Englisch' }
+      },
+      {
+        date: '2027-05-07', endDate: '2027-05-09',
+        name: 'District 95 Conference',
+        location: { en: 'Filderhalle, near Stuttgart', de: 'Filderhalle, bei Stuttgart' },
+        language: { en: 'English', de: 'Englisch' }
       }
     ];
 
@@ -1492,7 +1566,15 @@
     }
     function pad(n) { return (n < 10 ? '0' : '') + n; }
     function dateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-    function eventsOn(key) { return EVENTS.filter(function (e) { return e.date === key; }); }
+    function eventsOn(key) { return EVENTS.filter(function (e) { return e.date <= key && key <= (e.endDate || e.date); }); }
+    function timeText(e) { return e.start ? e.start + (e.end ? '–' + e.end : '') : ''; }
+    function joinMeta(parts) { return parts.filter(function (x) { return x; }).join(' · '); }
+    function formatWhen(e) {
+      if (!e.endDate || e.endDate === e.date) return formatLong(e.date);
+      var a = parseDate(e.date), b = parseDate(e.endDate);
+      if (currentLang === 'de') return a.getDate() + '.–' + b.getDate() + '. ' + MONTHS_FULL.de[b.getMonth()] + ' ' + b.getFullYear();
+      return a.getDate() + '–' + b.getDate() + ' ' + MONTHS_FULL.en[b.getMonth()] + ' ' + b.getFullYear();
+    }
     function formatLong(key) {
       var d = parseDate(key);
       if (currentLang === 'de') {
@@ -1503,7 +1585,7 @@
 
     var _today = new Date(); _today.setHours(0, 0, 0, 0);
     var _sorted = EVENTS.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-    var _upcoming = _sorted.filter(function (e) { return parseDate(e.date) >= _today; }).slice(0, 3);
+    var _upcoming = _sorted.filter(function (e) { return parseDate(e.endDate || e.date) >= _today; }).slice(0, 3);
     var _init = _upcoming.length ? parseDate(_upcoming[0].date) : new Date();
 
     var calYear = _init.getFullYear();
@@ -1546,7 +1628,7 @@
         evs.forEach(function (e) {
           html += '<div class="cal-event-item" data-idx="' + EVENTS.indexOf(e) + '"' +
             (e.detailsId ? ' style="cursor: pointer;"' : '') + '><strong>' + e.name + '</strong>' +
-            e.start + '–' + e.end + ' · ' + e.language[currentLang] + ' · ' + e.location[currentLang] +
+            joinMeta([timeText(e), e.language[currentLang], e.location[currentLang]]) +
             (e.detailsId ? '<br><span class="event-more">' + TEXT.details[currentLang] + '</span>' : '') +
             (e.registerUrl ? '<br><a href="' + e.registerUrl + '" class="cal-register" target="_blank" rel="noopener" onclick="event.stopPropagation();">' + TEXT.register[currentLang] + ' →</a>' : '') +
             '</div>';
@@ -1568,7 +1650,7 @@
           '<div class="event-date"><span class="day">' + d.getDate() + '</span>' +
           '<span class="month">' + MONTHS_SHORT[currentLang][d.getMonth()] + '</span></div>' +
           '<div class="event-details"><div class="event-name">' + e.name + '</div>' +
-          '<div class="event-meta">' + formatLong(e.date) + ' · ' + e.start + '–' + e.end + '</div>' +
+          '<div class="event-meta">' + joinMeta([formatWhen(e), timeText(e)]) + '</div>' +
           '<div class="event-meta">' + e.location[currentLang] + ' · ' + e.language[currentLang] + '</div>' +
           (e.detailsId ? '<div><span class="event-more">' + TEXT.details[currentLang] + '</span></div>' : '') +
           (e.registerUrl ? '<a href="' + e.registerUrl + '" class="event-register-btn" target="_blank" rel="noopener" onclick="event.stopPropagation();">' + TEXT.register[currentLang] + '</a>' : '') +
@@ -1614,7 +1696,7 @@
 
       document.getElementById('event-modal-title').textContent = e.name;
       document.getElementById('event-modal-meta').textContent =
-        formatLong(e.date) + ' · ' + e.start + '–' + e.end + ' · ' + e.location[currentLang];
+        joinMeta([formatWhen(e), timeText(e), e.location[currentLang]]);
 
       var body = document.getElementById('event-modal-body');
       body.innerHTML = '';
