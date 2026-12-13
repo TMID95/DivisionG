@@ -1268,6 +1268,10 @@
     .team-leads + * , #team h3 { }
     #team h3 { font-size: 1.35rem !important; letter-spacing: -0.015em; margin-bottom: 1.75rem !important; }
 
+    .what-num { font-family: var(--font-head); font-weight: 800; font-size: 15px; color: var(--tm-yellow); letter-spacing: 0.02em; }
+    .what-card h3 { font-size: 1.15rem; }
+    .what-card p { font-size: 15.5px; line-height: 1.6; }
+
     /* ── Homepage hero ── */
     .hero {
       position: relative;
@@ -1500,15 +1504,33 @@
     <div class="container">
       <p class="section-label" data-en="New here?" data-de="Neu hier?">New here?</p>
       <h2 data-en="What is Toastmasters?" data-de="Was ist Toastmasters?">What is Toastmasters?</h2>
-      <p style="color: var(--tm-muted); max-width: 580px;"
-         data-en="Toastmasters International is a world-leading communication and leadership organisation with over 300,000 members in 145 countries. Members grow their confidence, sharpen their public speaking skills, and discover their voice — in a supportive, non-judgmental community."
-         data-de="Toastmasters International ist eine weltweit führende Organisation für Kommunikation und Führungskompetenz mit über 300.000 Mitgliedern in 145 Ländern. Mitglieder stärken ihr Selbstvertrauen, verbessern ihre Redefähigkeiten und finden ihre eigene Stimme — in einer unterstützenden, wertschätzenden Gemeinschaft.">
-        Toastmasters International is a world-leading communication and leadership organisation
-        with over 300,000 members in 145 countries. Members grow their confidence, sharpen their
-        public speaking skills, and discover their voice — in a supportive, non-judgmental community.
-      </p>
+      <p style="color: var(--tm-muted); max-width: 640px; font-size: 1.1rem;"
+         data-en="Toastmasters International is a nonprofit organisation that helps people become confident speakers and leaders. Around 265,000 members meet in more than 14,000 clubs across 150 countries, including ours in Denmark, Sweden and Norway."
+         data-de="Toastmasters International ist eine gemeinnützige Organisation, die Menschen hilft, selbstbewusste Redner und Führungskräfte zu werden. Rund 265.000 Mitglieder treffen sich in mehr als 14.000 Clubs in 150 Ländern — darunter unsere Clubs in Dänemark, Schweden und Norwegen.">Toastmasters International is a nonprofit organisation that helps people become confident speakers and leaders. Around 265,000 members meet in more than 14,000 clubs across 150 countries, including ours in Denmark, Sweden and Norway.</p>
 
-      <div style="margin-top: 2.5rem; display: flex; gap: 12px; flex-wrap: wrap;">
+      <div class="what-grid">
+        <div class="what-card">
+          <div class="what-card-icon"><span class="what-num">01</span></div>
+          <h3 data-en="Practise in a safe space" data-de="In einem geschützten Rahmen üben">Practise in a safe space</h3>
+          <p data-en="Give speeches, try impromptu speaking, and take on meeting roles in a supportive, non-judgmental club." data-de="Halte Reden, probiere Stegreifreden aus und übernimm Rollen im Meeting — in einem unterstützenden, wertschätzenden Club.">Give speeches, try impromptu speaking, and take on meeting roles in a supportive, non-judgmental club.</p>
+        </div>
+        <div class="what-card">
+          <div class="what-card-icon"><span class="what-num">02</span></div>
+          <h3 data-en="Get useful feedback" data-de="Hilfreiches Feedback erhalten">Get useful feedback</h3>
+          <p data-en="Every speech is evaluated by a fellow member, so you know what worked and what to try next." data-de="Jede Rede wird von einem anderen Mitglied bewertet — so weißt du, was gut lief und was du als Nächstes ausprobieren kannst.">Every speech is evaluated by a fellow member, so you know what worked and what to try next.</p>
+        </div>
+        <div class="what-card">
+          <div class="what-card-icon"><span class="what-num">03</span></div>
+          <h3 data-en="Grow at your own pace" data-de="In deinem eigenen Tempo wachsen">Grow at your own pace</h3>
+          <p data-en="The Pathways learning programme lets you choose a path that fits your goals, from presenting to leadership." data-de="Mit dem Lernprogramm Pathways wählst du einen Weg, der zu deinen Zielen passt — vom Präsentieren bis zur Führung.">The Pathways learning programme lets you choose a path that fits your goals, from presenting to leadership.</p>
+        </div>
+      </div>
+
+      <p style="color: var(--tm-text); font-weight: 600; margin-top: 2rem;"
+         data-en="Most clubs meet every week or two, and guests are always welcome. Visit a club before you join."
+         data-de="Die meisten Clubs treffen sich wöchentlich oder alle zwei Wochen, und Gäste sind immer willkommen. Besuche einen Club, bevor du Mitglied wirst.">Most clubs meet every week or two, and guests are always welcome. Visit a club before you join.</p>
+
+      <div style="margin-top: 1.25rem; display: flex; gap: 12px; flex-wrap: wrap;">
         <a href="https://www.toastmasters.org" class="btn btn-primary" target="_blank" rel="noopener">Toastmasters International</a>
         <a href="clubs.html" class="btn btn-primary" data-en="Find a club" data-de="Club finden">Find a club</a>
       </div>
