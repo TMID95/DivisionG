@@ -260,6 +260,78 @@
       border-bottom: 1px solid var(--tm-border);
     }
 
+    /* ── NEWSLETTER ── */
+    .newsletter-section {
+      background: var(--tm-blue);
+      color: white;
+    }
+    .newsletter-section .section-label { color: var(--tm-yellow); }
+    .newsletter-section h2 { color: white; }
+    .newsletter-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 2.5rem;
+      margin-top: 2rem;
+      align-items: center;
+    }
+    .newsletter-cover {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      transition: transform 0.2s;
+    }
+    .newsletter-cover:hover { transform: translateY(-3px); }
+    .newsletter-issue {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--tm-yellow);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .newsletter-title {
+      font-family: var(--font-head);
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+    .newsletter-text { color: rgba(255,255,255,0.85); line-height: 1.6; margin-bottom: 1rem; }
+    .newsletter-list { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+    .newsletter-list li {
+      padding: 0.45rem 0 0.45rem 1.1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      position: relative;
+      color: rgba(255,255,255,0.9);
+      font-size: 15px;
+    }
+    .newsletter-list li::before {
+      content: '';
+      position: absolute; left: 0; top: 50%;
+      width: 6px; height: 6px; margin-top: -3px;
+      border-radius: 50%;
+      background: var(--tm-yellow);
+    }
+    .newsletter-list strong { color: white; }
+    .newsletter-btn {
+      display: inline-block;
+      background: var(--tm-yellow);
+      color: var(--tm-blue);
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.15s;
+    }
+    .newsletter-btn:hover { transform: translateY(-2px); }
+    @media (max-width: 600px) {
+      .newsletter-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .newsletter-cover { max-width: 220px; margin: 0 auto; }
+    }
+
     /* ── DIVISION AT A GLANCE (CAROUSEL) ── */
     .glance-section {
       background: white;
@@ -1128,6 +1200,7 @@
     </button>
     <ul class="nav-links" id="nav-links">
       <li><a href="#toastmasters" data-en="About" data-de="Über uns">About</a></li>
+      <li><a href="#newsletter" data-en="Newsletter" data-de="Newsletter">Newsletter</a></li>
       <li><a href="clubs.html" data-en="Find a Club" data-de="Club finden">Find a Club</a></li>
       <li><a href="#team" data-en="Division Team" data-de="Division Team">Division Team</a></li>
       <li><a href="resources.html" data-en="Resources" data-de="Ressourcen">Resources</a></li>
@@ -1195,6 +1268,32 @@
           </div>
           <div class="calendar-grid" id="cal-grid"></div>
           <div class="cal-events" id="cal-day-events"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section" id="newsletter">
+    <div class="container">
+      <p class="section-label" data-en="Newsletter" data-de="Newsletter">Newsletter</p>
+      <h2 data-en="Division G Magazine" data-de="Division G Magazin">Division G Magazine</h2>
+
+      <div class="newsletter-grid">
+        <a href="newsletter/division-g-magazine-winter-2026.pdf" target="_blank" rel="noopener">
+          <img class="newsletter-cover" src="newsletter/winter-2026-cover.jpg" alt="Cover of the Division G Magazine, Winter 2026" loading="lazy">
+        </a>
+        <div>
+          <div class="newsletter-issue" data-en="Winter 2026 · Issue 01" data-de="Winter 2026 · Ausgabe 01">Winter 2026 · Issue 01</div>
+          <div class="newsletter-title" data-en="A look back at our autumn, and ahead to 2027" data-de="Ein Rückblick auf unseren Herbst und ein Ausblick auf 2027">A look back at our autumn, and ahead to 2027</div>
+          <p class="newsletter-text" data-en="Our magazine for members in Denmark, Sweden and Norway." data-de="Unser Magazin für Mitglieder in Dänemark, Schweden und Norwegen.">Our magazine for members in Denmark, Sweden and Norway.</p>
+          <ul class="newsletter-list">
+            <li data-en="&lt;strong&gt;A Full House:&lt;/strong&gt; 100+ guests at our Open House" data-de="&lt;strong&gt;Volles Haus:&lt;/strong&gt; über 100 Gäste bei unserem Open House"><strong>A Full House:</strong> 100+ guests at our Open House</li>
+            <li data-en="&lt;strong&gt;Club spotlight:&lt;/strong&gt; 103 new members since July" data-de="&lt;strong&gt;Club im Fokus:&lt;/strong&gt; 103 neue Mitglieder seit Juli"><strong>Club spotlight:</strong> 103 new members since July</li>
+            <li data-en="&lt;strong&gt;Masterclass:&lt;/strong&gt; Communicating with Impact, with Bob Ferguson" data-de="&lt;strong&gt;Masterclass:&lt;/strong&gt; Communicating with Impact, mit Bob Ferguson"><strong>Masterclass:</strong> Communicating with Impact, with Bob Ferguson</li>
+            <li data-en="&lt;strong&gt;Save the date:&lt;/strong&gt; your 2027 calendar, from councils to Stuttgart" data-de="&lt;strong&gt;Termine vormerken:&lt;/strong&gt; dein Kalender für 2027, von den Councils bis Stuttgart"><strong>Save the date:</strong> your 2027 calendar, from councils to Stuttgart</li>
+          </ul>
+          <a href="newsletter/division-g-magazine-winter-2026.pdf" class="newsletter-btn" target="_blank" rel="noopener" data-en="Read the magazine (PDF) →" data-de="Magazin lesen (PDF) →">Read the magazine (PDF) →</a>
         </div>
       </div>
     </div>
