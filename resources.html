@@ -481,6 +481,23 @@
       body { font-size: 16px; }
     }
   </style>
+  <style id="resources-style">
+    .res-card { background: #fff; border: 1px solid var(--tm-border, #e6eaee); border-radius: 16px; padding: 1.75rem; box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 2px 8px rgba(0,65,101,0.04); }
+    .res-head { display: flex; gap: 1.1rem; align-items: flex-start; margin-bottom: 1.4rem; }
+    .res-icon { flex-shrink: 0; width: 52px; height: 52px; border-radius: 14px; background: var(--tm-blue, #004165); color: var(--tm-yellow, #F2DF74); display: flex; align-items: center; justify-content: center; }
+    .res-tag { font-family: var(--font-head); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tm-maroon, #772432); }
+    .res-title { font-family: var(--font-head); font-size: 1.25rem; font-weight: 800; color: var(--tm-blue, #004165); margin: 0.2rem 0 0.4rem; }
+    .res-desc { color: var(--tm-muted, #5b6675); margin: 0; font-size: 15.5px; line-height: 1.55; }
+    .res-label { display: block; font-family: var(--font-head); font-weight: 700; font-size: 13px; color: var(--tm-blue, #004165); margin-bottom: 0.4rem; }
+    .res-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .res-input { flex: 1 1 220px; min-height: 46px; padding: 0 14px; border: 1.5px solid #cfd6dd; border-radius: 10px; font-size: 16px; font-family: inherit; }
+    .res-input:focus { outline: 3px solid var(--tm-yellow, #F2DF74); outline-offset: 1px; border-color: var(--tm-blue, #004165); }
+    .res-btn { min-height: 46px; padding: 0 22px; border: none; border-radius: 999px; background: var(--tm-maroon, #772432); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 14px; cursor: pointer; }
+    .res-btn:hover { background: #5e1c28; }
+    .res-btn:disabled { opacity: 0.6; cursor: wait; }
+    .res-msg { margin: 0.6rem 0 0; font-size: 14px; min-height: 1.2em; }
+    .res-msg.err { color: #b3261e; } .res-msg.ok { color: #1e7a3c; }
+  </style>
 </head>
 <body>
 
@@ -519,10 +536,31 @@
 
   <!-- CONTENT -->
   <section>
-    <div class="container" style="text-align: center;">
-      <p style="font-size: 1.15rem; color: var(--tm-muted); max-width: 480px; margin: 0 auto;"
-         data-en="Stay tuned for more details."
-         data-de="Bleib dran für weitere Details.">Stay tuned for more details.</p>
+    <div class="container" style="max-width: 760px;">
+      <p class="section-label" data-en="For club officers" data-de="Für Club-Offiziere">For club officers</p>
+      <h2 data-en="Officer resources" data-de="Ressourcen für Offiziere">Officer resources</h2>
+      <p style="color: var(--tm-muted); margin-bottom: 2rem;" data-en="Tools and templates for Division G club officers. Some resources are password protected: ask your Area Director for the password." data-de="Werkzeuge und Vorlagen für die Club-Offiziere der Division G. Einige Ressourcen sind passwortgeschützt: Frag deine Area Directorin oder deinen Area Director nach dem Passwort.">Tools and templates for Division G club officers. Some resources are password protected: ask your Area Director for the password.</p>
+
+      <div class="res-card">
+        <div class="res-head">
+          <div class="res-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>
+          </div>
+          <div>
+            <span class="res-tag" data-en="VP Membership · Word document" data-de="VP Membership · Word-Dokument">VP Membership · Word document</span>
+            <h3 class="res-title" data-en="Guest Follow-Up Templates" data-de="Vorlagen für die Gäste-Nachbetreuung">Guest Follow-Up Templates</h3>
+            <p class="res-desc" data-en="Six ready-to-send messages from first visit to new member, including onboarding, plus a guest tracker and do&#39;s and don&#39;ts." data-de="Sechs fertige Nachrichten vom ersten Besuch bis zum neuen Mitglied, inklusive Onboarding, dazu eine Gästeliste und Tipps.">Six ready-to-send messages from first visit to new member, including onboarding, plus a guest tracker and do&#39;s and don&#39;ts.</p>
+          </div>
+        </div>
+        <form class="res-form" onsubmit="unlockResource(event, this)" data-file="resources/vpm-guest-follow-up-templates.enc" data-name="Guest Follow-Up Templates for VPMs.docx">
+          <label for="pw-vpm" class="res-label" data-en="Password" data-de="Passwort">Password</label>
+          <div class="res-row">
+            <input id="pw-vpm" type="password" autocomplete="current-password" required class="res-input">
+            <button type="submit" class="res-btn" data-en="Unlock &amp; download" data-de="Entsperren &amp; herunterladen">Unlock &amp; download</button>
+          </div>
+          <p class="res-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -573,5 +611,33 @@
     setLang(currentLang);
   </script>
 
+  <script>
+    /* Password-protected downloads: the file is AES-GCM encrypted; it is decrypted in the browser
+       with a key derived from the password (PBKDF2-SHA256, 310,000 iterations). The password is never stored here. */
+    async function unlockResource(ev, form) {
+      ev.preventDefault();
+      var msg = form.querySelector('.res-msg'), btn = form.querySelector('.res-btn'), input = form.querySelector('input');
+      var de = (typeof currentLang !== 'undefined' && currentLang === 'de');
+      msg.className = 'res-msg'; msg.textContent = de ? 'Wird entsperrt …' : 'Unlocking…'; btn.disabled = true;
+      try {
+        var res = await fetch(form.getAttribute('data-file'), { cache: 'no-store' });
+        if (!res.ok) throw new Error('fetch');
+        var buf = new Uint8Array(await res.arrayBuffer());
+        var salt = buf.slice(0, 16), iv = buf.slice(16, 28), data = buf.slice(28);
+        var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(input.value), 'PBKDF2', false, ['deriveKey']);
+        var key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: 310000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        var plain;
+        try { plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, data); }
+        catch (e) { msg.className = 'res-msg err'; msg.textContent = de ? 'Falsches Passwort. Bitte versuche es erneut.' : 'Wrong password. Please try again.'; input.select(); return; }
+        var blob = new Blob([plain], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+        var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = form.getAttribute('data-name');
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        msg.className = 'res-msg ok'; msg.textContent = de ? 'Entsperrt: Der Download startet.' : 'Unlocked: your download is starting.';
+        input.value = '';
+      } catch (e) {
+        msg.className = 'res-msg err'; msg.textContent = de ? 'Die Datei konnte nicht geladen werden. Bitte versuche es später erneut.' : 'The file could not be loaded. Please try again later.';
+      } finally { btn.disabled = false; }
+    }
+  </script>
 </body>
 </html>
