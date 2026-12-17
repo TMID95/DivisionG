@@ -552,10 +552,31 @@
             <p class="res-desc" data-en="Six ready-to-send messages from first visit to new member, including onboarding, plus a guest tracker and do&#39;s and don&#39;ts." data-de="Sechs fertige Nachrichten vom ersten Besuch bis zum neuen Mitglied, inklusive Onboarding, dazu eine Gästeliste und Tipps.">Six ready-to-send messages from first visit to new member, including onboarding, plus a guest tracker and do&#39;s and don&#39;ts.</p>
           </div>
         </div>
-        <form class="res-form" onsubmit="unlockResource(event, this)" data-file="resources/vpm-guest-follow-up-templates.enc" data-name="Guest Follow-Up Templates for VPMs.docx">
+        <form class="res-form" onsubmit="unlockResource(event, this)" data-file="resources/vpm-guest-follow-up-templates.enc" data-name="Guest Follow-Up Templates for VPMs.docx" data-type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">
           <label for="pw-vpm" class="res-label" data-en="Password" data-de="Passwort">Password</label>
           <div class="res-row">
             <input id="pw-vpm" type="password" autocomplete="current-password" required class="res-input">
+            <button type="submit" class="res-btn" data-en="Unlock &amp; download" data-de="Entsperren &amp; herunterladen">Unlock &amp; download</button>
+          </div>
+          <p class="res-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="res-card" style="margin-top:1.5rem;">
+        <div class="res-head">
+          <div class="res-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10.5" rx="2.5"></rect><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"></path></svg>
+          </div>
+          <div>
+            <span class="res-tag" data-en="VP Membership · Slide deck (PDF)" data-de="VP Membership · Präsentation (PDF)">VP Membership · Slide deck (PDF)</span>
+            <h3 class="res-title" data-en="VPM Training: Turn Guests into Members" data-de="VPM-Training: Aus Gästen werden Mitglieder">VPM Training: Turn Guests into Members</h3>
+            <p class="res-desc" data-en="The slides from the Division G VPM training on 7 January 2027: the guest cycle, conversion toolkit, handling objections, community and retention." data-de="Die Folien des VPM-Trainings der Division G vom 7. Januar 2027: der Gäste-Zyklus, Werkzeuge zur Mitgliedergewinnung, Umgang mit Einwänden, Gemeinschaft und Mitgliederbindung.">The slides from the Division G VPM training on 7 January 2027: the guest cycle, conversion toolkit, handling objections, community and retention.</p>
+          </div>
+        </div>
+        <form class="res-form" onsubmit="unlockResource(event, this)" data-file="resources/vpm-training-deck.enc" data-name="VPM Training Deck.pdf" data-type="application/pdf">
+          <label for="pw-deck" class="res-label" data-en="Password" data-de="Passwort">Password</label>
+          <div class="res-row">
+            <input id="pw-deck" type="password" autocomplete="current-password" required class="res-input">
             <button type="submit" class="res-btn" data-en="Unlock &amp; download" data-de="Entsperren &amp; herunterladen">Unlock &amp; download</button>
           </div>
           <p class="res-msg" role="status" aria-live="polite"></p>
@@ -629,7 +650,7 @@
         var plain;
         try { plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, data); }
         catch (e) { msg.className = 'res-msg err'; msg.textContent = de ? 'Falsches Passwort. Bitte versuche es erneut.' : 'Wrong password. Please try again.'; input.select(); return; }
-        var blob = new Blob([plain], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+        var blob = new Blob([plain], { type: form.getAttribute('data-type') || 'application/octet-stream' });
         var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = form.getAttribute('data-name');
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
         msg.className = 'res-msg ok'; msg.textContent = de ? 'Entsperrt: Der Download startet.' : 'Unlocked: your download is starting.';
