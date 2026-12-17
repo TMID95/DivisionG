@@ -260,6 +260,15 @@
       border-bottom: 1px solid var(--tm-border);
     }
 
+    /* ── CHRISTMAS VIDEO ── */
+    .video-section { background: var(--tm-fair); border-bottom: 1px solid var(--tm-border); }
+    .video-intro { max-width: 720px; color: #4a5568; line-height: 1.6; margin: 0.25rem 0 1.75rem; }
+    .video-frame { position: relative; border-radius: 16px; overflow: hidden; background: #001b2b;
+      box-shadow: 0 2px 8px rgba(0,65,101,0.06), 0 18px 40px rgba(0,65,101,0.14); aspect-ratio: 16 / 9; }
+    .video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .video-note { font-size: 14px; color: #4a5568; margin-top: 0.85rem; }
+    .video-note a { color: var(--tm-blue); font-weight: 600; }
+
     /* ── NEWSLETTER ── */
     .newsletter-section {
       background: var(--tm-blue);
@@ -1410,6 +1419,21 @@
         <a href="clubs.html" class="hero-btn primary" data-en="Find a club →" data-de="Club finden →">Find a club →</a>
         <a href="#events" class="hero-btn ghost" data-en="Upcoming events" data-de="Kommende Veranstaltungen">Upcoming events</a>
       </div>
+    </div>
+  </section>
+  
+  <!-- CHRISTMAS VIDEO -->
+  <section class="video-section" id="christmas">
+    <div class="container">
+      <p class="section-label" data-en="Season's greetings" data-de="Weihnachtsgrüße">Season's greetings</p>
+      <h2 data-en="2026: a year of finding our voice" data-de="2026: ein Jahr, in dem wir unsere Stimme fanden">2026: a year of finding our voice</h2>
+      <p class="video-intro" data-en="A Christmas thank-you to every member of Division G. Two minutes of the moments we shared this year, from officer training and our Open House to bowling night and the Christmas parties." data-de="Ein weihnachtliches Dankeschön an alle Mitglieder der Division G. Zwei Minuten mit den Momenten, die wir dieses Jahr geteilt haben, vom Officer-Training und unserem Open House bis zum Bowlingabend und den Weihnachtsfeiern.">A Christmas thank-you to every member of Division G. Two minutes of the moments we shared this year, from officer training and our Open House to bowling night and the Christmas parties.</p>
+      <div class="video-frame">
+        <video controls playsinline preload="none" poster="video/division-g-christmas-2026-poster.jpg" aria-label="Division G Christmas video 2026">
+          <source src="video/division-g-christmas-2026.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="video-note" data-en="Merry Christmas and a Happy New Year from all of us. Feel free to share it with your club." data-de="Frohe Weihnachten und ein gutes neues Jahr von uns allen. Teile es gern mit deinem Club.">Merry Christmas and a Happy New Year from all of us. Feel free to share it with your club.</p>
     </div>
   </section>
   
