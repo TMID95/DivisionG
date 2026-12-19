@@ -260,6 +260,22 @@
       border-bottom: 1px solid var(--tm-border);
     }
 
+    /* ── FEATURED EVENT ── */
+    .feature-event { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 2rem; align-items: center;
+      background: #fff; border: 1px solid var(--tm-border); border-radius: 18px; padding: 1.25rem; margin: 0.5rem 0 2.25rem;
+      box-shadow: 0 2px 8px rgba(0,65,101,0.05), 0 14px 32px rgba(0,65,101,0.08); }
+    .feature-event img { width: 100%; height: auto; display: block; border-radius: 12px; }
+    .feature-event .fe-tag { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--tm-maroon, #772432); margin-bottom: 0.5rem; }
+    .feature-event h3 { margin: 0 0 0.5rem; font-size: clamp(1.4rem, 2.4vw, 1.9rem); color: var(--tm-blue); }
+    .feature-event .fe-when { font-weight: 600; color: var(--tm-blue); margin: 0 0 0.75rem; }
+    .feature-event .fe-desc { color: #4a5568; line-height: 1.6; margin: 0 0 1.25rem; }
+    .feature-event .fe-btn { display: inline-block; background: var(--tm-blue); color: #fff; text-decoration: none; font-weight: 700;
+      padding: 0.8rem 1.4rem; border-radius: 999px; }
+    .feature-event .fe-btn:hover { background: var(--tm-maroon, #772432); }
+    .feature-event .fe-link { display: block; margin-top: 0.75rem; font-size: 14px; color: #4a5568; }
+    @media (max-width: 760px) { .feature-event { grid-template-columns: 1fr; gap: 1.25rem; } .feature-event img { max-width: 420px; margin: 0 auto; } }
+
     /* ── CHRISTMAS VIDEO ── */
     .video-section { background: var(--tm-fair); border-bottom: 1px solid var(--tm-border); }
     .video-intro { max-width: 720px; color: #4a5568; line-height: 1.6; margin: 0.25rem 0 1.75rem; }
@@ -1443,6 +1459,18 @@
       <p class="section-label" data-en="What's on" data-de="Was steht an">What's on</p>
       <h2 data-en="Upcoming events" data-de="Kommende Veranstaltungen">Upcoming events</h2>
 
+      <div class="feature-event" id="vpm-training">
+        <img src="assets/vpm-training-promo.jpg" alt="VPM Training, Thursday 7 January 2027, 20:00 CET, online on Zoom" loading="lazy" width="800" height="800">
+        <div>
+          <span class="fe-tag" data-en="Featured · For club VPMs" data-de="Highlight · Für Club-VPMs">Featured · For club VPMs</span>
+          <h3 data-en="VPM Training: turn guests into members, and keep them" data-de="VPM-Training: Gäste zu Mitgliedern machen und halten">VPM Training: turn guests into members, and keep them</h3>
+          <p class="fe-when" data-en="Thursday 7 January 2027 · 20:00 CET · Online on Zoom" data-de="Donnerstag, 7. Januar 2027 · 20:00 MEZ · Online über Zoom">Thursday 7 January 2027 · 20:00 CET · Online on Zoom</p>
+          <p class="fe-desc" data-en="An online workshop for every club's Vice President Membership in Division G: converting guests, onboarding new members, keeping members ahead of April renewals, and setting membership goals in your Club Success Plan." data-de="Ein Online-Workshop für alle Vice Presidents Membership der Division G: Gäste gewinnen, neue Mitglieder einarbeiten, Mitglieder vor den Verlängerungen im April halten und Mitgliederziele im Club Success Plan setzen.">An online workshop for every club's Vice President Membership in Division G: converting guests, onboarding new members, keeping members ahead of April renewals, and setting membership goals in your Club Success Plan.</p>
+          <a class="fe-btn" href="https://bit.ly/4u8wECg" target="_blank" rel="noopener" data-en="Register free on Zoom" data-de="Kostenlos bei Zoom anmelden">Register free on Zoom</a>
+          <span class="fe-link">bit.ly/4u8wECg</span>
+        </div>
+      </div>
+
       <div class="events-grid">
         <div>
           <div id="event-list"></div>
@@ -1781,7 +1809,7 @@
       {
         date: '2027-01-07', start: '20:00',
         name: 'VPM training',
-        location: { en: 'Online · Vice Presidents Membership', de: 'Online · Vice Presidents Membership' },
+        location: { en: 'Online on Zoom · Vice Presidents Membership · Register: bit.ly/4u8wECg', de: 'Online über Zoom · Vice Presidents Membership · Anmeldung: bit.ly/4u8wECg' },
         language: { en: 'English', de: 'Englisch' }
       },
       {
